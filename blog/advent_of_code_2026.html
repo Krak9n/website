@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	<meta charset="UTF-8">
+	<title>Advent of Code 2026 | eto</title>
+	<meta name="author" content="eto, batistaq@proton.me">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+	<link rel="stylesheet" href="/static/css/output.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+  </head>
+  <body class="bg-zinc-950 text-zinc-400 min-h-screen flex flex-col text-base max-w-4xl mx-auto px-5 py-8 w-full">
+	<div class="flex flex-1">
+
+	  <div class="flex-1 flex flex-col">
+
+		<div class="grid grid-flow-row auto-rows-max">
+  <a href="/index.html" class="text-zinc-200 font-bold text-2xl font-libertinus-math">λx.x</a><br>
+  <ul class="flex menu items-center text-xl gap-4">
+    <li>
+      <a href="/index.html" class="font-bold hover:underline">Home</a>
+    </li>
+    <li>
+      <a href="/blog.html" class="font-bold hover:underline">Blog</a>
+    </li>
+    <li>
+      <a href="/projects.html" class="font-bold hover:underline">Projects</a>
+    </li>
+	<li>
+	  <a href="/rss.xml" class="font-bold hover:underline">RSS</a>
+	</li>
+  </ul>
+</div>
+
+	
+		<div class="flex-1 max-w-4xl mx-auto py-8 w-full">
+		  <h2 class="text-xl font-bold text-zinc-100">Advent of Code 2026</h2>
+		  <span class="text-zinc-500">2026.06.12</span>
+		  <br><br>
+
+		  <hr class="max-w-4xl mx-auto border-zinc-800"><br>
+		  <p>
+			If you read this in December of 2026 then feel free to check out this page every other day.
+I will be doing everything in my own pace, so there is no guaranty from me to post something the day a problem comes out. Feel free to chat on their subreddit: <a href="https://www.reddit.com/r/adventofcode"  class="text-zinc-200 hover:underline transition-colors" target="_blank" rel="noopener noreferrer">r/adventofcode</a>. 
+		  </p>
+		  <br>
+		  <p>
+			I plan on redoing all puzzles in Haskell in late January.
+		  </p>
+		  <br>
+		  <p>
+			Email me, if you have any comments: <a href="mailto:batistaq@proton.me" class="hover:underline text-zinc-300">batistaq [at] proton [dot] me</a>.
+		  </p>
+		  <br>
+		  <hr class="max-w-4xl mx-auto border-zinc-800"><br>
+		  <p>
+			Advent of Code is an every year month coding challenge for people that checks creativity and for many programmers is a good moment to check own capabilities without rellying on AI. Most of the people do AoC even after the December ends, to pick up a new language, find new patterns, or just to practice.
+		  </p>
+		  <br>
+		  <p>
+			Starting from the last year it last only around half a month, so there is more room to go.
+		  </p><br>
+		  
+		  <p class="text-xl text-zinc-200 pb-20" id="day-1">Day 1</p>
+		  <hr class="max-w-4xl mx-auto border-zinc-500"><br>
+		  
+		  <p>As always there was a really cute story to the Day 1 puzzle.</p>
+		  <blockquote class="p-4 my-4 border-s-4 border-default bg-neutral-secondary-soft">
+		  <p class="text-zinc-100 italic leading-relaxed text-heading"><q>So, you know how we've been having such bad weather?" The Elf's hat is almost blown off her head as she leads you further into the outskirts of the North Pole complex. "The planes haven't been able to fly for a while, which means we're getting quite low on supplies. If we don't get new parts soon, we won't have time to make all the presents for Christmas!</q></p>
+		  </blockquote>
+		  <p class="italic">continue here: <a href="https://adventofcode.com/2026/day/1" class="text-zinc-200 hover:underline transition-colors">adventofcode.com/day/1</a></p><br>
+
+		  <p class="text-lg text-zinc-200">Part 1</p>
+		  <p>
+			Our goal for this part was to identify 3 most frequent elements in a list and multiply them.
+		  </p><br>
+		  <p>
+			My first approach was to simply sort a vector, iterate around it, keep track of current and previous elements, and if current was somewhere bigger than a biggest element from before or if current element was equal to the biggest and if the number at indexed position of a vector was bigger than a previous indexed. And it was repeat thrice with erasing previous found elements and then return a vector.
+		  </p><br>
+		  <p>In cpp it looks somewhere like this.</p>
+		  <div class="group relative my-5">
+			<span class="absolute -top-2.5 right-3 hidden group-hover:inline-block
+						 px-2 py-0.5 text-[0.65rem] uppercase tracking-wide
+						 text-zinc-400 bg-zinc-800">
+			  Cpp
+			</span>
+			<pre class="overflow-auto code-block-fluid border border-zinc-800 bg-zinc-800 p-4 text-xs md:text-sm"><code class="language-cpp font-iosevka">std::vector<uint> three_most_frequent(std::vector&lt;uint&gt; ids) {
+    uint biggest_found{1}, res = ids.at(0), current_element{1};
+    std::vector&lt;uint&gt; m;
+    for (auto k = 0zu; k &lt; 3; k++) {
+        uint size = ids.size();
+        for (auto i = 1zu; i &lt; size; ++i) {
+            if (ids.at(i) == ids.at(i - 1)) ++current_element;
+            else current_element = 1;
+
+            if (current_element &gt; biggest_found ||
+                    (current_element == biggest_found && ids.at(i) &gt; res)) {
+                        biggest_found = current_element;
+                        res = ids.at(i);
+                }
+        }
+        m.push_back(res);
+        ids.erase(std::remove(ids.begin(), ids.end(), res), ids.end());
+        biggest_found = 1, res = ids.at(0), current_element = 1;
+    }
+    return m;
+}
+</code></pre></div><br>
+		  <p>Then I would just multiply the whole vector with ranges.</p>
+		  <div class="group relative my-5">
+			<span class="absolute -top-2.5 right-3 hidden group-hover:inline-block
+						 px-2 py-0.5 text-[0.65rem] uppercase tracking-wide
+						 text-zinc-400 bg-zinc-800">
+			  Cpp
+			</span>
+			<pre class="overflow-auto code-block-fluid border border-zinc-800 bg-zinc-800 p-4 text-xs md:text-sm"><code class="language-cpp font-iosevka">std::vector&lt;uint&gt; result = three_most_frequent(ids);
+std::println("{}", std::ranges::fold_left(result.begin(), result.end(), 1, std::multiplies()));</code></pre></div>
+		  <p>The performance is raw. O(n) with a constant factor.</p><br>
+
+		  <p>Another approach which I found more useful was to simply throw a map.</p><br>
+
+		  <p>We firstly transfer info from our vector to a map while increasing the value of each key, and then via std::minmax_element it is possible to retrieve both most and least frequent elements.</p>
+
+		  <div class="group relative my-5">
+			<span class="absolute -top-2.5 right-3 hidden group-hover:inline-block
+						 px-2 py-0.5 text-[0.65rem] uppercase tracking-wide
+						 text-zinc-400 bg-zinc-800">
+			  Cpp
+			</span>
+
+			<pre class="overflow-auto code-block-fluid border border-zinc-800 bg-zinc-800 p-4 text-xs md:text-sm"><code class="language-cpp font-iosevka">std::vector&lt;uint&gt; three_most_frequent(std::vector&lt;uint&gt; ids) {
+    std::map&lt;uint, uint&gt; elements;
+    std::vector&lt;uint&gt; m;
+    for (auto i : ids) ++elements[i];
+    for (auto i = 0zu; i &lt; 3; i++) {
+        auto pair = std::minmax_element(elements.begin(), elements.end(),
+                                        [](const auto &_p1, const auto &_p2) {
+                                            return _p1.second &lt; _p2.second;
+                                        });
+        m.push_back(pair.second-&gt;first);
+        for (auto i = elements.begin(); i != elements.end();) {
+            if (i-&gt;first == pair.second-&gt;first) i = elements.erase(i);
+            else ++i;
+        }
+    }
+    return m;
+}</code></pre></div>
+
+		  <p class="text-lg" class="text-zinc-200">Part 2</p>
+		  <p>This here just had to find the 3 least frequent elements and multiply them. This is why I chose to use maps.</p><br>
+		  <p>It was enough to just push the first pair and then clear it of course.</p>
+
+		</div>
+		<div class="text-base flex justify-center items-center">
+  <footer class="md:px-6 md:py-6 px-4 py-4">
+	<div class="max-w-4xl mx-auto px-4">
+	  <p class="text-zinc-400">
+		Copyright © 2026 eto. Licensed under CC BY-SA.
+	  </p>
+	</div>
+  </footer>
+</div>
+
+      </div>
+	</div>
+  </body>
+</html>
