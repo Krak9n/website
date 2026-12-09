@@ -65,7 +65,7 @@ I will be doing everything in my own pace, so there is no guaranty from me to po
 			Starting from the last year it last only around half a month, so there is more room to go.
 		  </p><br>
 		  
-		  <p class="text-xl text-zinc-200 pb-20" id="day-1">Day 1</p>
+		  <a href="#day-1" class="text-lg pb-20 font-bold hover:underline text-zinc-100 transition-colors" id="day-1">Day 1</a>
 		  <hr class="max-w-4xl mx-auto border-zinc-500"><br>
 		  
 		  <p>As always there was a really cute story to the Day 1 puzzle.</p>
@@ -88,7 +88,7 @@ I will be doing everything in my own pace, so there is no guaranty from me to po
 						 text-zinc-400 bg-zinc-800">
 			  Cpp
 			</span>
-			<pre class="overflow-auto code-block-fluid border border-zinc-800 bg-zinc-800 p-4 text-xs md:text-sm"><code class="language-cpp font-iosevka">std::vector<uint> three_most_frequent(std::vector&lt;uint&gt; ids) {
+			<pre class="overflow-auto code-block-fluid border border-zinc-800 bg-zinc-800 p-4 text-xs md:text-sm"><code class="language-cpp font-iosevka">std::vector&lt;uint&gt; three_most_frequent(std::vector&lt;uint&gt; ids) {
     uint biggest_found{1}, res = ids.at(0), current_element{1};
     std::vector&lt;uint&gt; m;
     for (auto k = 0zu; k &lt; 3; k++) {
@@ -153,6 +153,10 @@ std::println("{}", std::ranges::fold_left(result.begin(), result.end(), 1, std::
 		  <p class="text-lg" class="text-zinc-200">Part 2</p>
 		  <p>This here just had to find the 3 least frequent elements and multiply them. This is why I chose to use maps.</p><br>
 		  <p>It was enough to just push the first pair and then clear it of course.</p>
+		  <br>
+
+		  <a class="text-lg pb-20 font-bold hover:underline text-zinc-100 transition-colors" href="#day-2" id="day-2">Day 2</a>
+		  <hr class="max-w-4xl mx-auto border-zinc-500"><br>
 
 		</div>
 		<div class="text-base flex justify-center items-center">
